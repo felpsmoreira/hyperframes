@@ -8,4 +8,4 @@ and nothing tells you which one is quietly wrong.
 
 ## Protocolo Automático — Análise / Engenharia Reversa de Vídeos
 
-Sempre que o usuário enviar/referenciar um vídeo ou pedir análise/engenharia reversa de estilo, leia automaticamente `video-lab/codigo_inha.md`, execute `video-lab/analyze.py` (usando `/home/antigravity/video-lab/.venv/bin/python` se existir; caso contrário `python3` começando por `--check-env`), inspecione as folhas de contato (`contact_sheets/`) e zoom (`zoom_sheets/`) geradas e responda seguindo a Regra Zero (números e arquivos reais antes de qualquer conclusão), sem pedir confirmação.
+Sempre que o usuário enviar/referenciar um vídeo ou pedir análise/engenharia reversa de estilo, leia automaticamente `video-lab/codigo_inha.md`, execute `video-lab/analyze.py` (usando `video-lab/.venv/Scripts/python.exe` no Windows ou `video-lab/.venv/bin/python` no Linux/Mac; caso não exista, `python`/`python3` começando por `--check-env`), inspecione as folhas de contato (`contact_sheets/`) e zoom (`zoom_sheets/`) geradas e responda seguindo a Regra Zero (números e arquivos reais antes de qualquer conclusão), sem pedir confirmação.

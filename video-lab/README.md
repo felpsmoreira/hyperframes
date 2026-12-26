@@ -2,48 +2,63 @@
 
 Pipeline automatizado baseado em [`codigo_inha.md`](./codigo_inha.md) com travas obrigatórias no código (Regra Zero) para análise de vídeos de referência 3D.
 
-## Checagem de ambiente
+- **Playbook de estudo:** [`estudo_videos_3d.md`](./estudo_videos_3d.md)
+- **Guia de migração Windows:** [`../HANDOFF.md`](../HANDOFF.md)
 
-```bash
-/home/antigravity/video-lab/.venv/bin/python video-lab/analyze.py --check-env
+## Setup rápido no Windows (PowerShell)
+
+```powershell
+winget install Python.Python.3.12
+winget install Gyan.FFmpeg
+# Opcional (OCR de legendas/texto na tela):
+winget install UB-Mannheim.TesseractOCR
+
+python -m venv video-lab\.venv
+.\video-lab\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\video-lab\.venv\Scripts\python.exe -m pip install -r video-lab\requirements.txt
+# Opcionais (áudio/transcrição/download):
+.\video-lab\.venv\Scripts\python.exe -m pip install faster-whisper librosa yt-dlp
 ```
 
-Se a VM tiver resetado e `/home/antigravity/video-lab/.venv` não existir:
+Checagem de ambiente (não instala nada):
 
-```bash
-sudo apt-get update && sudo apt-get install -y ffmpeg tesseract-ocr tesseract-ocr-por tesseract-ocr-eng
-python3 -m venv /home/antigravity/video-lab/.venv
-/home/antigravity/video-lab/.venv/bin/pip install -r video-lab/requirements.txt
-# Opcionais (áudio/transcrição/URL):
-/home/antigravity/video-lab/.venv/bin/pip install openai-whisper librosa yt-dlp --extra-index-url https://download.pytorch.org/whl/cpu
+```powershell
+.\video-lab\.venv\Scripts\python.exe video-lab\analyze.py --check-env
 ```
 
-## Uso
+## Uso no Windows (PowerShell)
 
-```bash
+```powershell
 # Vídeo único
-/home/antigravity/video-lab/.venv/bin/python video-lab/analyze.py caminho/video.mp4 --name meu_ref
+.\video-lab\.venv\Scripts\python.exe video-lab\analyze.py video-lab\referencias\meu_video.mp4 --name meu_ref
 
-# Pasta inteira (ex.: ./referencias/)
-/home/antigravity/video-lab/.venv/bin/python video-lab/analyze.py ./referencias/
+# Pasta inteira (ex.: video-lab\referencias\)
+.\video-lab\.venv\Scripts\python.exe video-lab\analyze.py video-lab\referencias\
 
-# URL (requer yt-dlp)
-/home/antigravity/video-lab/.venv/bin/python video-lab/analyze.py "https://..." --name meu_ref
-
-# Pasta de saída personalizada / sem Whisper
-/home/antigravity/video-lab/.venv/bin/python video-lab/analyze.py caminho/video.mp4 --out-dir ./analise_estilo/meu_ref --skip-whisper
+# Todos os frames nas folhas de contato (ideal para Shorts curtos)
+.\video-lab\.venv\Scripts\python.exe video-lab\analyze.py video-lab\referencias\meu_video.mp4 --contact-fps all
 ```
 
-Opções úteis:
+## Linux / macOS (Bash)
+
+```bash
+python3 -m venv video-lab/.venv
+video-lab/.venv/bin/pip install -r video-lab/requirements.txt
+video-lab/.venv/bin/python video-lab/analyze.py --check-env
+video-lab/.venv/bin/python video-lab/analyze.py video-lab/referencias/
+```
+
+## Opções úteis
+
 - `--check-env` — valida dependências obrigatórias e opcionais em JSON (não instala nada).
 - `--contact-fps <float|all>` — força taxa das folhas de contato (padrão automático: `4 fps` para vídeos `<= 90 s`, `2 fps` para `> 90 s`).
 - `--zoom-fps <float>` — taxa de zoom nos 4 trechos críticos (padrão: `12 fps`, faixa 10–15 fps).
 - `--whisper-model tiny|base|small|medium` (padrão: `small`).
 - `--skip-whisper` / `--skip-ocr` — pula transcrição ou OCR.
-- `--keep-all-frames` — além dos sheets, mantém 100% dos frames crus em `frames/` (não recomendado carregar no contexto da IA).
+- `--keep-all-frames` — também salva 100% dos frames crus em `frames/` (não recomendado carregar no contexto da IA).
 - `--cell-size 360` — lado máximo em px de cada quadrinho nos grids `4x4`.
 
-## Saídas geradas (por vídeo)
+## Saídas geradas (por vídeo em `video-lab/analyses/<slug>/`)
 
 - `meta.json` — duração, resolução, FPS nativo, bitrate, codecs e contagem de frames (`ffprobe`).
 - `cuts.json` — planos com `start`, `end`, `duration`, `motion_score`, total de cortes, planos/min, média, mediana, min, max e quebra `hook_0_3s` / `middle` / `ending_last_3s`.

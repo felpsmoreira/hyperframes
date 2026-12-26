@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any
 
 VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi"}
-DEFAULT_LAB_ANALYSES = Path("/home/antigravity/video-lab/analyses")
+DEFAULT_LAB_ANALYSES = Path(__file__).resolve().parent / "analyses"
 REQUIRED_MODULES = [
     ("cv2", "opencv-python-headless"),
     ("PIL", "pillow"),
@@ -93,7 +93,10 @@ def check_env() -> dict[str, Any]:
     missing_pkgs = [p for _, p in REQUIRED_MODULES if p in missing_required]
     hints = []
     if missing_bins:
-        hints.append(f"sudo apt-get update && sudo apt-get install -y {' '.join(missing_bins)}")
+        if sys.platform == "win32":
+            hints.append("winget install Gyan.FFmpeg")
+        else:
+            hints.append(f"sudo apt-get update && sudo apt-get install -y {' '.join(missing_bins)}")
     if missing_pkgs:
         hints.append(f"{sys.executable} -m pip install {' '.join(missing_pkgs)}")
 
