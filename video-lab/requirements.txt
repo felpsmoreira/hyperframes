@@ -1,0 +1,11 @@
+# Obrigatórios para o analyze.py
+opencv-python-headless
+pillow
+scenedetect
+numpy
+
+# Opcionais (instalar somente se necessário)
+# faster-whisper      # alternativa mais rápida para transcrição com timestamps por palavra
+# openai-whisper      # transcrição com timestamps por palavra (CPU funciona, exige torch)
+# librosa             # BPM, batidas, onsets, picos RMS e cruzamento cortes x batidas
+# yt-dlp              # download de URLs de vídeo

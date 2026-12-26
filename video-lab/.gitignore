@@ -1,0 +1,20 @@
+# Ambientes e saídas locais (nunca versionar)
+.venv/
+__pycache__/
+*.py[cod]
+analyses/
+analise_estilo/
+referencias/
+
+# Mídia e frames extraídos
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4v
+*.wav
+*.mp3
+*.m4a
+*.png
+*.jpg
+*.jpeg
